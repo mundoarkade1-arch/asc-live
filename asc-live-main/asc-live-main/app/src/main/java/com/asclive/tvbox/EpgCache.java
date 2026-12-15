@@ -96,7 +96,7 @@ final class EpgCache {
         });
     }
 
-    /** Busca o programa atual e os prÃ³ximos itens sem bloquear a tela. */
+    /** Busca o programa atual e os próximos itens sem bloquear a tela. */
     static void getSchedule(final String server, final String user, final String pass,
                             final String streamId, final ScheduleListener listener) {
         POOL.execute(() -> {
@@ -104,7 +104,7 @@ final class EpgCache {
             try {
                 result = XtreamApi.schedule(server, user, pass, streamId);
             } catch (Exception ignored) {
-                // a tela mostra programaÃ§Ã£o indisponÃ­vel
+                // a tela mostra programação indisponível
             }
             final List<XtreamApi.Program> out = result;
             MAIN.post(() -> listener.onSchedule(out));

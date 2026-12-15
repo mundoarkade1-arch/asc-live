@@ -92,7 +92,7 @@ public final class CredentialStore {
     }
 
     /**
-     * Migração simples: antes havia um login por perfil (asc_login_&lt;id&gt;). Se ainda não existe
+     * Migração simples: antes havia um login por perfil (asc_login_<id>). Se ainda não existe
      * o login único do aparelho, copia o do perfil atual (ou, na falta dele, o de outro perfil).
      * Os valores já estão protegidos: são copiados como estão.
      */
@@ -133,7 +133,7 @@ public final class CredentialStore {
                 if (id.matches("[a-z0-9]{1,12}") && !ids.contains(id)) ids.add(id);
             }
         } catch (Exception ignored) {
-            // InstalaÃ§Ãµes novas nÃ£o tÃªm dados legados.
+            // Instalações novas não têm dados legados.
         }
         return ids;
     }

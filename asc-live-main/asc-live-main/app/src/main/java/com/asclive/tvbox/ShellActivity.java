@@ -7,7 +7,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/** Casca das telas com navegaÃ§Ã£o superior; nÃ£o hÃ¡ menu lateral nem rodapÃ© de dicas. */
+/** Casca das telas: cabeçalho no topo, menu lateral compacto e UMA tela por vez. */
 public class ShellActivity extends Activity implements Sidebar.Listener {
 
     private FrameLayout content;

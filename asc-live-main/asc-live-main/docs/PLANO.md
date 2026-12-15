@@ -2,6 +2,9 @@
 
 > **Atualização (Rodada 11):** a decisão A (agrupar versões do mesmo canal) e a escolha de versão no Futebol foram
 > trocadas por "cada resolução é um canal", como no ASC TV Box. Veja `docs/DECISIONS.md` (itens 18 e 19).
+>
+> **Este é o plano original.** Nomes de arquivos e telas mudaram depois (por exemplo, `MatchCard` e `BroadcastDialog`
+> viraram `MatchDialog`; os perfis foram removidos). Para o estado de hoje, vale `docs/STATUS.md` e `docs/ARQUIVOS.md`.
 
 
 Este arquivo vai na pasta `docs/` do projeto novo. Toda IA lê ele primeiro.
@@ -10,7 +13,7 @@ e a próxima IA continua de onde parou.
 
 ## 1. O que é
 App Android nativo (Java 8, minSdk 21), cópia do ASC Cine, mas só com **TV ao vivo** e **Futebol**.
-Mesmas cores: `#101010`, `#FFFFFF`, `#C8FF00` (arquivo `C.java` e `colors.xml`). Mesmas regras do `AGENTS.md`.
+Cores: as de `C.java` e `colors.xml` (verde-escuro `#03231F`, verde-água `#0E9F7E`, dourado `#D4B06A`, branco). Mesmas regras do `AGENTS.md`.
 
 ## 2. Telas
 ```

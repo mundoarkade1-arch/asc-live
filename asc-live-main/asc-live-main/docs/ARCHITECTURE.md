@@ -1,14 +1,13 @@
 # ARCHITECTURE
 
 ```
-MainActivity (porta de entrada: senha do app -> perfis -> login ou tela principal)
- ├─ ProfilesActivity   escolher / gerenciar perfis
+MainActivity (porta de entrada: senha do app, se ligada -> login ou tela principal)
  ├─ LoginActivity      servidor | M3U | código do aparelho
- ├─ ShellActivity      barra lateral (Sidebar) + UMA tela por vez (Screen)
- │    ├─ FootballScreen   jogos do dia -> BroadcastDialog (emissora -> canal -> versão)
+ ├─ ShellActivity      cabeçalho (MainHeader) + menu lateral (Sidebar) + UMA tela por vez (Screen)
+ │    ├─ FootballScreen   jogos e times -> MatchDialog (canais confirmados do jogo)
  │    ├─ LiveScreen       categorias + grade de canais
  │    ├─ FavoritesScreen  canais favoritos
- │    ├─ SearchScreen     busca de canal
+ │    ├─ SearchScreen     busca de jogos, times e canais
  │    └─ SettingsScreen
  └─ LivePlayerActivity    tela cheia; usa o LivePlayer (um ExoPlayer só)
 ```
@@ -22,11 +21,12 @@ de menu.
 Futebol: `FootballApi` (ESPN, cache de 15 min) devolve `Match`; `Broadcasts` cruza o jogo com os
 canais da lista usando `assets/transmissoes.json` e o nome dos times.
 
-Player: `LivePlayer` cria o ExoPlayer uma vez. Erro ou travada de 8 s: reconecta (1, 2 e 4 s) e só então
-mostra o erro (cada canal tem uma versão só).
+Player: `LivePlayer` cria o ExoPlayer uma vez. Erro ou travada de 45 s: reconecta (até 3 vezes) e só então
+mostra o erro (cada canal tem uma versão só). Cada transmissão tem o seu `DataSource` com os cabeçalhos do canal.
 
 Tudo que faz rede ou disco pesado roda em `Bg` (ou thread própria) e nunca na thread principal.
-Armazenamento privado: login (Keystore), favoritos e cache de canais (`Secure`), perfis, ajustes.
+Armazenamento privado: login (Keystore), favoritos e cache de canais (`Secure`), ajustes. Um login e uma lista de favoritos por aparelho (não há perfis).
 
-Foco: a barra lateral é um overlay (não refaz o layout). Seta direita volta ao conteúdo; Voltar no
-conteúdo vai à barra; Voltar na barra vai a Futebol; Voltar em Futebol pergunta se quer sair.
+Foco: a barra lateral é um overlay (não refaz o layout). Seta direita leva ao conteúdo; seta esquerda
+na borda volta à barra; seta para cima no topo vai à lupa. Voltar fora de Futebol vai a Futebol;
+Voltar em Futebol pergunta se quer sair.
